@@ -2395,6 +2395,12 @@ export class ChatGptBrowserWorker {
       } finally {
         await page.keyboard.press("Escape");
       }
+      // Escape closes the picker before its animated trigger restores the closed label.
+      // Read the same owned control again without interacting with the draft.
+      const closeDeadline = Date.now() + 1_000;
+      while ((await control.innerText()).trim() !== mode.selection.label && Date.now() < closeDeadline) {
+        await new Promise(resolve => setTimeout(resolve, 50));
+      }
       if (page.url() !== mode.selection.url || (await control.innerText()).trim() !== mode.selection.label
         || await control.getAttribute("aria-expanded") !== "false" || !await composer.isEditable()) {
         throw chatGptModelControlUnavailableAdapterError("ChatGPT changed the model while checking its family before submission");
