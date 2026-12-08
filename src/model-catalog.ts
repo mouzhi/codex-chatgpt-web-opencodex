@@ -281,10 +281,9 @@ export function buildProviderOnlyModelCatalog(config: AppConfig): JsonObject {
       base_instructions: template.base_instructions,
       tool_mode: null,
       upgrade: null,
-      // The route's fixed effort is the only effort that can reach its corresponding ChatGPT
-      // mode.  Do not expose the synthetic template's complete ladder to the caller.
       default_reasoning_level: route.codexEffort,
-      supported_reasoning_levels: [{ effort: route.codexEffort, description: route.displayName }],
+      supported_reasoning_levels: chatGptWebRouteEfforts(route, config).map(effort =>
+        reasoningLevel(template, effort, effort === route.codexEffort ? route.displayName : `${route.displayName} — ${effort}`)),
       context_window: manualLimits?.contextWindow ?? providerContextWindow,
       max_context_window: manualLimits?.contextWindow ?? providerContextWindow,
       effective_context_window_percent: manualLimits?.effectiveContextWindowPercent ?? 100,

@@ -243,6 +243,9 @@ test("OpenCodex provider discovery is local, V1-only, and retains its 900K compa
   ]);
   expect(body.models.slice(0, 8).every(model => model.visibility === "list")).toBe(true);
   expect(body.models.slice(8).every(model => model.visibility === "hide")).toBe(true);
+  expect(body.models.find(row => row.slug === "chatgpt-web/gpt-6.2-sol")?.supported_reasoning_levels)
+    .toMatchObject([{ effort: "medium" }, { effort: "high" }, { effort: "xhigh" }]);
+  expect(body.models[0]?.supported_reasoning_levels).toMatchObject([{ effort: "low" }]);
   expect(body.models.every(model => model.context_window === 900_000)).toBe(true);
   expect(body.models.every(model => model.max_context_window === 900_000)).toBe(true);
   expect(body.models.every(model => model.auto_compact_token_limit === 900_000)).toBe(true);
