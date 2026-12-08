@@ -83,6 +83,7 @@ const COMPOSER_SELECTOR = [
   "#prompt-textarea",
   '[contenteditable="true"][data-lexical-editor="true"]',
   'form[data-chatgpt-composer] [data-composer-markdown][contenteditable="true"][role="textbox"]',
+  'form[data-composer-placement][data-thread-find-composer="true"] [data-composer-markdown][contenteditable="true"][role="textbox"]',
 ].join(", ");
 const CHATGPT_VIEWPORT_CSS = `
   html,
