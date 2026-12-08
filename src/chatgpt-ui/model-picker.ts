@@ -146,13 +146,16 @@ export function parseChatGptModelAnnouncement(text: string): {
   // #875, shipped 2026-10-21 (6f43747); 2026-11-23 live capture ("6" + "6 Pro" / "6 High"):
   // the active header can concatenate model and effort labels. Collapse only an identical repeated version.
   const normalized = text.normalize("NFKC").replace(/\p{Cf}/gu, "").replace(/\s+/g, " ").trim()
+    // The December 8 picker repeats the complete named model in its active header.
+    .replace(/^((?:GPT[-\s]?)?\d+(?:\.\d+)?\s+(?:Sol|Astra))\s+\1(?=\s)/i, "$1")
     .replace(/^((?:GPT[-\s]?)?(\d+(?:\.\d+)?)(?:\s+(?:Sol|Astra))?)\s+(?:GPT[-\s]?)?\2\s+/i, "$1 ");
   const match = /^(?:GPT[-\s]?)?(\d+(?:\.\d+)?)(?:\s+(Sol|Astra))?\s+([^\p{P}]+)(?:\p{P}|$)/iu.exec(normalized);
   if (!match) return undefined;
   const mode = match[3]!.trim();
   // 2026-10-25 (#911, 6140f0b): observed zh-CN labels. Translate only complete labels;
   // unknown labels still fail the exact model/effort check.
-  const canonicalMode = mode === "即时" ? "instant" : mode === "中" ? "medium" : mode === "高" ? "high" : mode;
+  const canonicalMode = mode === "即时" ? "instant" : mode === "中" ? "medium" : mode === "高" ? "high"
+    : mode === "极高" ? "extra high" : mode;
   return { version: match[1]!, ...(match[2] ? { name: match[2].toLowerCase() } : {}), mode: canonicalMode };
 }
 

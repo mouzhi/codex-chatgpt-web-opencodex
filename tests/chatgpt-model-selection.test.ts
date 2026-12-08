@@ -63,6 +63,14 @@ test("Simplified Chinese effort announcements preserve exact model and effort ve
 });
 
 
+test("the Chinese picker repeats the named Sol family in its header", () => {
+  for (const [label, effort] of [["中", "medium"], ["高", "high"], ["极高", "xhigh"]] as const) {
+    expect(chatGptModelFamilyMatches([`6.2 Sol ${label}，第 3 项，共 5 项。`, `6.2 Sol 6.2 Sol ${label}`], "6.2", effort)).toBeTrue();
+  }
+  expect(chatGptModelFamilyMatches(["6.2 Sol 6.2 Astra 高"], "6.2", "high")).toBeFalse();
+  expect(chatGptModelFamilyMatches(["6.2 Sol 轻度"], "6.2", "low")).toBeFalse();
+});
+
 test("model verification accepts Unicode announcement punctuation without weakening identity", () => {
   for (const separator of ["、", "，", "،", "؛", "：", "—", "。", ",", ";"]) {
     expect(chatGptModelFamilyMatches([`6 Pro${separator}5 件中 5 番目。`], "6", "max")).toBeTrue();
