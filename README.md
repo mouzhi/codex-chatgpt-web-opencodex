@@ -3,7 +3,7 @@
 这是基于 [miuuyy/codex-chatgpt-web](https://github.com/miuuyy/codex-chatgpt-web) 的独立 OpenCodex provider fork。
 用于已有 **Codex / CodexHost → OpenCodex** 的环境：Web 模型只是一个下游提供方，既有原生模型继续由 OpenCodex 管理。
 
-当前基线：上游 **6.1.18**，包含本分支的环境识别、续聊、视口恢复、附件定位和输出留存修复。
+当前基线：上游 **6.2.2**，包含本分支的环境识别、续聊、视口恢复、附件定位和输出留存修复。
 详细的上游介绍见 [上游 README](README.upstream.md)；其中普通版安装/更新步骤不适用于本专用 profile。
 
 ## 本版保留的功能
@@ -58,7 +58,7 @@ bun run --cwd launcher package:win:opencodex
 | Automatic context window | `900000` |
 
 模板是一个 provider 对象，不是完整的 OpenCodex 配置。请合并到既有配置，勿覆盖整个配置文件。
-新用户只需启用账号支持的四个新模型条目；旧的 Light/Medium/High/Extra High/Pro 仅用于旧任务兼容。
+新用户只需启用账号支持的模型条目（包括 GPT-6.2 Sol 和 Instant）；旧的 Light/Medium/High/Extra High/Pro 仅用于旧任务兼容。
 具体操作与模式切换见 [运行说明](docs/opencodex-provider.md)。
 
 ## 每位使用者自己的配置
